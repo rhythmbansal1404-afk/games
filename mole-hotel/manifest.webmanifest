@@ -1,0 +1,42 @@
+{
+ "id": "/mole-hotel/",
+ "name": "Mole Hotel",
+ "short_name": "Mole Hotel",
+ "description": "Dig for gems, sell them at the lift and build sixteen rooms for odd guests, deep underground.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#5b3f8f",
+ "theme_color": "#5b3f8f",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
