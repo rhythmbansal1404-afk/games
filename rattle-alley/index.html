@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#2a1a4a">
 <meta name="description" content="Bowl pumpkins at partying skeletons and send them back to bed.">
 <meta charset="utf-8">
+<meta charset="utf-8">
 <title>Rattle Alley</title>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -56,6 +57,7 @@ button:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
 .st{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}.st svg{width:62px;height:62px}.st svg:nth-child(2){margin-top:-8px}
 .st svg.on{animation:st .45s cubic-bezier(.2,1.7,.5,1) backwards}@keyframes st{from{transform:scale(0) rotate(-60deg)}}
 #sum{font-size:23px;display:flex;justify-content:center;align-items:center;gap:8px}
+#ch{display:flex;justify-content:center;align-items:center;gap:7px;font-size:17px;margin:2px 0}#ch svg{width:34px;height:30px;overflow:visible}#ch u{width:18px;height:18px;border-radius:50%;background:#d8c9a8;border:3px solid var(--ink)}#ch u.on{background:#ffc93c}#ch span{margin-left:3px}#ch b{font:700 26px/1 "Grenze Gotisch",serif}#ch .open .lid{transform-origin:36px 15px;animation:lid .5s .5s cubic-bezier(.2,1.7,.5,1) forwards}@keyframes lid{to{transform:rotate(34deg)}}
 #map .box,#shop .box{width:min(100%,680px)}
 .wl{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 6px;font-size:16px}.wl b{font:700 26px/1 "Grenze Gotisch",serif}
 .g{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
@@ -86,9 +88,9 @@ button:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
 <div id="hud"><div><div id="lv" class="d"></div><div id="pur"><span class="cn"></span><span id="coins">0</span></div></div><div class="row"><button class="ib" id="mute"></button><button class="ib" id="pause"></button></div></div>
 <div id="balls"></div><div id="tip" role="status"></div><svg id="hand" viewBox="0 0 54 54"></svg>
 <div id="title"><h1>Rattle Alley</h1><p id="story"></p></div>
-<div id="menu"><button class="go big" id="play"></button><button class="go alt" id="bmap"></button><button class="go alt" id="bshop"></button></div>
+<div id="menu"><button class="go big" id="play"></button><button class="go alt" id="bparty"></button><button class="go alt" id="bmap"></button><button class="go alt" id="bshop"></button></div>
 </div>
-<div class="pan" id="res"><div class="box"><h2 id="rt"></h2><div class="st" id="rs"></div><p id="rm"></p><p id="sum"></p><div class="acts"><button class="go ad" id="rad"></button></div><div class="acts"><button class="go alt" id="rshop"></button><button class="go alt" id="rmenu"></button><button class="go" id="rgo"></button></div></div></div>
+<div class="pan" id="res"><div class="box"><h2 id="rt"></h2><div class="st" id="rs"></div><p id="rm"></p><p id="sum"></p><div id="ch"></div><div class="acts"><button class="go ad" id="rad"></button><button class="go alt" id="rparty"></button></div><div class="acts"><button class="go alt" id="rshop"></button><button class="go alt" id="rmenu"></button><button class="go" id="rgo"></button></div></div></div>
 <div class="pan" id="pau"><div class="box"><h2 id="pt"></h2><div class="acts"><button class="go alt" id="pmenu"></button><button class="go alt" id="pretry"></button><button class="go" id="pres"></button></div></div></div>
 <div class="pan" id="map"><div class="box"><h2 id="mt"></h2><div id="mg"></div><div class="acts"><button class="go" id="mback"></button></div></div></div>
 <div class="pan" id="shop"><div class="box"><h2 id="sht"></h2><p id="shc" style="font-size:22px"></p><div class="ups" id="ups"></div><div class="sub" id="s1"></div><div class="pk" id="pb"></div><div class="sub" id="s2"></div><div class="pk" id="pp"></div><div class="acts"><button class="go" id="sback"></button></div></div></div>
