@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#5b3f8f">
 <meta name="description" content="Dig for gems, sell them at the lift and build sixteen rooms for odd guests, deep underground.">
 <meta charset="utf-8">
-<meta charset="utf-8">
 <title>Mole Hotel</title>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -30,7 +29,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pill svg,.pill canvas{width:24px;height:24px;flex:none}
 #coins{font-size:20px}.x2{color:var(--gold)}
 .bar{width:112px;height:12px;border-radius:6px;background:#4b3d59;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:6px}
-#lamp.low{animation:lo .5s infinite alternate}@keyframes lo{to{background:var(--red)}}
+#lamp.low{animation:lo .5s infinite alternate}#goal{height:auto;border-radius:12px;padding:6px 12px 9px}#goal b,#goal span{font-size:15px;line-height:1.2}#goal span{margin-left:10px;color:var(--gold)}#goal .bar{width:100%;margin-top:5px;height:9px}#goal.full{background:var(--green)}#goal.full span{color:#fff}
+@keyframes lo{to{background:var(--red)}}
 .rt{display:flex;gap:8px;align-items:flex-start}
 .ib{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center}.ib svg{width:22px;height:22px}.ib:hover{background:#3c2c4c}
 #bell{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:var(--b);width:84px;height:84px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 var(--redd);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .1s}
@@ -64,13 +64,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #df{padding:10px 12px;background:#f4e2c2}#df button{width:100%}
 [hidden]{display:none!important}
 @media(max-height:460px){#tip{top:calc(var(--t) + 6px)}#title h1{font-size:15vh}#title p{margin-top:6px}#bell{width:68px;height:68px}#bell svg{width:40px;height:40px}.go.big{min-height:52px;font-size:21px}#dh{padding:7px 12px}#df{padding:7px 10px}.box{padding:14px}}
+@media(max-width:700px) and (min-height:461px){#tip{top:calc(var(--t) + 178px)}}
 @media(max-width:350px){.row{grid-template-columns:46px 1fr auto;gap:8px}.row canvas{width:46px;height:36px}.buy{min-width:88px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){#bell.ring svg,#lamp.low{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Mole Hotel. Dig for gems and build an underground hotel."></canvas>
-<div id="hud"><div class="st"><div class="pill"><canvas id="ci" width="48" height="48"></canvas><span id="coins">0</span></div><div class="pill" id="lamp"><svg viewBox="0 0 24 24"><path d="M9 20h6M10 22h4M12 2a7 7 0 0 0-4 12.700V17h8v-2.300A7 7 0 0 0 12 2z" fill="#ffe27a" stroke="#ffe27a" stroke-width="1.500" stroke-linejoin="round"/></svg><div class="bar"><i></i></div></div><div class="pill"><svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="#e0a95a" stroke-width="2.500"/><path d="M4 8h16l1.500 11a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3z" fill="#e0a95a"/></svg><span id="bag"></span></div></div><div class="rt"><div class="pill" style="padding-left:14px"><span id="dep"></span></div><button class="ib" id="mute" aria-label="Sound"></button><button class="ib" id="pause" aria-label="Pause"></button></div></div>
+<div id="hud"><div class="st"><div class="pill"><canvas id="ci" width="48" height="48"></canvas><span id="coins">0</span></div><div class="pill" id="lamp"><svg viewBox="0 0 24 24"><path d="M9 20h6M10 22h4M12 2a7 7 0 0 0-4 12.700V17h8v-2.300A7 7 0 0 0 12 2z" fill="#ffe27a" stroke="#ffe27a" stroke-width="1.500" stroke-linejoin="round"/></svg><div class="bar"><i></i></div></div><div class="pill"><svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="#e0a95a" stroke-width="2.500"/><path d="M4 8h16l1.500 11a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3z" fill="#e0a95a"/></svg><span id="bag"></span></div><div class="pill" id="goal" hidden><div><b></b><span></span><div class="bar"><i></i></div></div></div></div><div class="rt"><div class="pill" style="padding-left:14px"><span id="dep"></span></div><button class="ib" id="mute" aria-label="Sound"></button><button class="ib" id="pause" aria-label="Pause"></button></div></div>
 <div id="tip" role="status"></div><div id="joy"><i></i></div>
 <button id="gold"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#241a2e"/><path d="M10 9l5 3-5 3z" fill="#ffc531"/></svg><span></span></button>
 <button id="bell" aria-label="Front desk"><svg viewBox="0 0 48 48"><path d="M6 36a18 18 0 0 1 36 0z" fill="#ffc531"/><path d="M11 32a13 13 0 0 1 9-10" fill="none" stroke="#fff6d0" stroke-width="3" stroke-linecap="round"/><rect x="3" y="36" width="42" height="6" rx="3" fill="#fff3dc"/><path d="M24 18v-5" stroke="#ffc531" stroke-width="4"/><circle cx="24" cy="11" r="4" fill="#fff3dc"/></svg><b></b></button>
